@@ -2,8 +2,10 @@ import { copyFile, mkdir } from 'node:fs/promises';
 
 const dest = 'public/ocr';
 await mkdir(dest, { recursive: true });
-for (const name of ['tesseract-core-lstm.wasm.js', 'tesseract-core-simd-lstm.wasm.js']) {
-  await copyFile(`node_modules/tesseract.js-core/${name}`, `${dest}/${name}`);
+for (const stem of ['tesseract-core-lstm', 'tesseract-core-simd-lstm']) {
+  for (const extension of ['.wasm.js', '.wasm']) {
+    await copyFile(`node_modules/tesseract.js-core/${stem}${extension}`, `${dest}/${stem}${extension}`);
+  }
 }
 await copyFile('node_modules/tesseract.js/dist/worker.min.js', `${dest}/worker.min.js`);
 for (const lang of ['chi_sim', 'eng']) {

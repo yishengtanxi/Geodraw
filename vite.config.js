@@ -1,3 +1,6 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig({ base: './' });
+const configuredBase = process.env.NEXT_PUBLIC_BASE_PATH || '/';
+const base = configuredBase.endsWith('/') ? configuredBase : configuredBase + '/';
+
+export default defineConfig({ base });

@@ -5,10 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build.js",
     "preview": "vite preview",
-    "predev": "node scripts/prepare-ocr.js",
-    "prebuild": "node scripts/prepare-ocr.js"
+    "predev": "node scripts/prepare-ocr.js"
   },
   "dependencies": {
     "@tesseract.js-data/chi_sim": "1.0.0",
