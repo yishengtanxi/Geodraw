@@ -198,7 +198,7 @@
       $('imgPrev').style.display = 'block';
       setOcr(0, '正在加载 OCR 引擎（首次较慢）…');
       GEO_INPUTS.ocrImage(file, function (pct) {
-        setOcr(pct, pct < 0 ? '正在下载中文识别模型…' : '识别中 ' + pct + '%');
+        setOcr(pct, pct < 0 ? '正在加载中文识别模型…' : '识别中 ' + pct + '%');
       }).then(function (text) {
         setOcr(100, '识别完成，已填入输入框（请核对后点击「生成图形」）');
         if (text) $('ta').value = ($('ta').value ? $('ta').value + '\n' : '') + text;
@@ -261,6 +261,7 @@
     $('btnRunAll').onclick = runAllDemos;
     $('btnExport').onclick = exportUpgradePack;
     $('btnClear').onclick = function () { saveQueue([]); renderQueue(); };
+    $('btnFeedback').onclick = function () { window.open('https://github.com/odysseus-2026/geodraw/issues/new', '_blank', 'noopener'); };
     $('btnGuide').onclick = showGuide;
     $('btnChangelog').onclick = showChangelog;
     $('modalClose').onclick = closeModal;
@@ -270,5 +271,7 @@
     initInputs();
   }
 
-  document.addEventListener('DOMContentLoaded', init);
+  window.initGeoDraw = init;
 })();
+
+export const init = window.initGeoDraw;

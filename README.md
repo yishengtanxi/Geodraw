@@ -22,14 +22,14 @@
 
 ## 快速开始
 
-纯静态网页，无需安装。任选其一：
+需要 Node.js 和 pnpm。在仓库根目录运行：
 
 ```bash
-# 方式一：直接双击 index.html（部分浏览器限制数据加载）
-# 方式二：本地起服务（推荐）
-python -m http.server 8000
-# 浏览器打开 http://localhost:8000
+pnpm install --frozen-lockfile
+pnpm run build
 ```
+
+构建产物位于 `dist/`，包含 `index.html` 和 OCR 所需的 worker、核心文件及中英文语言包。将整个 `dist/` 目录发布到静态服务器的根目录或子目录即可；访问子目录时请使用以 `/` 结尾的地址。本地开发可运行 `pnpm run dev`，构建后可运行 `pnpm run preview`。拍照识别的首次加载可能较慢；语音输入需要浏览器支持及麦克风权限。
 
 ## 目录结构
 

@@ -1,6 +1,8 @@
+import { recognize } from 'tesseract.js';
+
 /* ============================================================================
  * inputs.js · 三种输入方式：文字 / 语音 / 图片（OCR）
- * 语音：Web Speech API（zh-CN）；图片：Tesseract.js（按需懒加载，chi_sim+eng）。
+ * 语音：Web Speech API（zh-CN）；图片：Tesseract.js（本地模型，chi_sim+eng）。
  * ==========================================================================*/
 (function () {
   'use strict';
@@ -42,29 +44,18 @@
   }
 
   /* ---------- 图片输入（OCR） ---------- */
-  var tessLoading = null;
-  function loadTesseract() {
-    if (window.Tesseract) return Promise.resolve();
-    if (tessLoading) return tessLoading;
-    tessLoading = new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js';
-      s.onload = resolve;
-      s.onerror = function () { reject(new Error('OCR 引擎加载失败（需要联网）')); };
-      document.head.appendChild(s);
-    });
-    return tessLoading;
-  }
-
   function ocrImage(file, onProgress) {
-    return loadTesseract().then(function () {
-      return Tesseract.recognize(file, 'chi_sim+eng', {
+    var ocrPath = new URL(import.meta.env.BASE_URL + 'ocr/', document.baseURI).href;
+    return recognize(file, 'chi_sim+eng', {
+        workerPath: ocrPath + 'worker.min.js',
+        corePath: ocrPath,
+        langPath: ocrPath,
+        workerBlobURL: false,
         logger: function (m) {
           if (m.status === 'recognizing text') onProgress(Math.round(m.progress * 100));
           else onProgress(-1);   // 加载模型阶段
         }
-      });
-    }).then(function (res) {
+      }).then(function (res) {
       // OCR 结果清理：去掉多余空白，修正常见误识别
       return res.data.text
         .replace(/\n{2,}/g, '\n')
