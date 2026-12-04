@@ -10,10 +10,15 @@ import '../js/engine.js';
 import '../js/inputs.js';
 import '../js/demo.js';
 import '../js/app.js';
+import * as lessonIdentity from './lesson-identity.js';
+
+window.geoDrawIdentity = lessonIdentity;
 
 function App() {
   useEffect(() => {
     window.initGeoDraw();
+    document.getElementById('btnVoice').hidden = true;
+    document.getElementById('voiceHint').hidden = true;
     document.getElementById('btnFeedback').onclick = () => {
       window.open('https://github.com/odysseus-2026/geodraw/issues/new', '_blank');
     };
