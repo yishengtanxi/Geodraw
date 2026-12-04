@@ -42,23 +42,12 @@
   }
 
   /* ---------- 图片输入（OCR） ---------- */
-  var tessLoading = null;
-  function loadTesseract() {
-    if (window.Tesseract) return Promise.resolve();
-    if (tessLoading) return tessLoading;
-    tessLoading = new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js';
-      s.onload = resolve;
-      s.onerror = function () { reject(new Error('OCR 引擎加载失败（需要联网）')); };
-      document.head.appendChild(s);
-    });
-    return tessLoading;
-  }
-
   function ocrImage(file, onProgress) {
-    return loadTesseract().then(function () {
-      return Tesseract.recognize(file, 'chi_sim+eng', {
+    return import('tesseract.js').then(function (module) {
+      return module.default.recognize(file, 'chi_sim+eng', {
+        workerPath: new URL(import.meta.env.BASE_URL + 'ocr/worker.min.js', window.location.href).href,
+        corePath: new URL(import.meta.env.BASE_URL + 'ocr/core', window.location.href).href,
+        langPath: new URL(import.meta.env.BASE_URL + 'ocr/lang', window.location.href).href,
         logger: function (m) {
           if (m.status === 'recognizing text') onProgress(Math.round(m.progress * 100));
           else onProgress(-1);   // 加载模型阶段

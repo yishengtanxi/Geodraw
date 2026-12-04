@@ -22,14 +22,16 @@
 
 ## 快速开始
 
-纯静态网页，无需安装。任选其一：
+安装 Node.js 和项目指定版本的 pnpm（11.13.1），在仓库根目录执行：
 
 ```bash
-# 方式一：直接双击 index.html（部分浏览器限制数据加载）
-# 方式二：本地起服务（推荐）
-python -m http.server 8000
-# 浏览器打开 http://localhost:8000
+pnpm install --frozen-lockfile
+pnpm run build
 ```
+
+完整静态网站生成在 `dist/`，包含 `index.html`、脚本、样式及 OCR 的 worker、核心文件和中英文语言包。将整个 `dist/` 部署到网站根目录或任意子目录即可；请通过 HTTP 服务访问。开发时可运行 `pnpm dev`。
+
+语音输入依赖浏览器的 Web Speech API 和麦克风权限。未匹配题目仍保存在当前浏览器的 localStorage 中。
 
 ## 目录结构
 

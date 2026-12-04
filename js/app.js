@@ -270,5 +270,5 @@
     initInputs();
   }
 
-  document.addEventListener('DOMContentLoaded', init);
+  window.initGeoDraw = init;
 })();
